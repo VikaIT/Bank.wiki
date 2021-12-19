@@ -12,7 +12,6 @@ s.listen(5)
 print ("socket is listening")           
 
 balanceFile = open('Text.txt', 'r')
-balance = balanceFile.readline()
 
 while True:
   c, addr = s.accept()    
@@ -21,11 +20,14 @@ while True:
   name = c.recv(1024).decode()
   
   if name == 'Pavel':
+      balance = balanceFile.readline()
       c.send(balance.encode())
   if name == 'Ivan':
-      c.send(balance.encode(2))
+      balance = balanceFile.readline(2)
+      c.send(balance.encode())
   if name == 'Petya':
-      c.send(balance.encode(3))
+      balance = balanceFile.readline(3)
+      c.send(balance.encode())
  
   c.close()
    
